@@ -1,0 +1,23 @@
+import { Component, computed, input, linkedSignal, output } from '@angular/core';
+
+@Component({
+  selector: 'app-pokemon-pagination',
+  imports: [],
+  templateUrl: './pokemon-pagination.html',
+})
+export class PokemonPagination {
+
+  pages = input(0);
+  currentPage = input<number>(1);
+  activePage = linkedSignal(this.currentPage);
+  pageChange = output<number>();
+
+  getPagesList = computed(() =>
+    Array.from({ length: this.pages() }, (_, i) => i + 1)
+  );
+
+  changePage(page: number) {
+    this.activePage.set(page);
+    this.pageChange.emit(page);
+  }
+ }

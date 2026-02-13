@@ -1,0 +1,19 @@
+<div class="pt-10 pb-10 flex justify-center gap-5">
+  <button 
+    class="join-item btn btn-outline w-30"
+    [disabled]="activePage() === 1"
+    (click)="changePage(activePage() - 1)">
+    Anterior
+  </button>
+
+  <span class="flex items-center text-white/60 text-sm">
+    {{ activePage() }} / {{ pages() }}
+  </span>
+
+  <button 
+    class="join-item btn btn-outline w-30"
+    [disabled]="activePage() === pages()"
+    (click)="changePage(activePage() + 1)">
+    Siguiente
+  </button>
+</div>

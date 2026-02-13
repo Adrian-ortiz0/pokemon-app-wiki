@@ -1,0 +1,20 @@
+<header class="pt-5 pb-5">
+  <h1 class="text-xl font-bold flex items-center justify-center">Pokedex</h1>
+</header>
+
+<section
+  class="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-5 justify-items-center"
+>
+
+@for (pokemon of pokemon()?.results; track pokemon.id) {
+
+  <app-pokemon-card [pokemonResponse]="pokemon"/>
+}
+  
+</section>
+
+<app-pokemon-pagination
+  [pages]="totalPages()"
+  [currentPage]="currentPage()"
+  (pageChange)="currentPage.set($event)"
+/>
