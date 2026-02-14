@@ -30,6 +30,7 @@ export class PokemonDetailsCard {
     steel: 'bg-slate-500 text-white',
     fairy: 'bg-pink-300 text-black'
   };
+  
   pokemon = input<{details: PokemonResponseDetails; species: PokemonSpeciesResponse;}>();
   description = computed(() => {
     const entries = this.pokemon()?.species.flavor_text_entries;

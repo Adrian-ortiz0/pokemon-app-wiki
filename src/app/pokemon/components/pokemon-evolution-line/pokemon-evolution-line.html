@@ -1,1 +1,42 @@
-<p>pokemon-evolution-line works!</p>,
+<div class="flex flex-col gap-3 p-4 items-center">
+
+  @if (evolutionLine().length === 1) {
+    <div class="flex items-center gap-2 flex-wrap">
+      @for (evo of evolutionLine()[0]; track evo.id; let last = $last; let i = $index) {
+        <div class="flex flex-col items-center gap-1">
+          <img [src]="evo.sprite" [alt]="evo.name" class="w-16 h-16 object-contain image-rendering-pixelated" />
+          <span class="text-xs text-white/70 capitalize">{{ evo.name }}</span>
+        </div>
+        @if (!last) {
+          <div class="flex flex-col items-center gap-0.5 text-white/40 text-xs">
+            <span class="text-lg">→</span>
+            @if (evolutionLine()[0][i + 1].minLevel) {
+              <span>Nv. {{ evolutionLine()[0][i + 1].minLevel }}</span>
+            }
+          </div>
+        }
+      }
+    </div>
+
+  }  @else if (evolutionLine().length > 1 && evolutionLine()[0]?.[0]) {
+  <div class="flex items-center gap-2 mb-2">
+    <img [src]="evolutionLine()[0][0].sprite" [alt]="evolutionLine()[0][0].name" class="w-16 h-16 object-contain image-rendering-pixelated" />
+    <span class="text-xs text-white/70 capitalize">{{ evolutionLine()[0][0].name }}</span>
+    <span class="text-white/40 text-lg ml-2">→</span>
+  </div>
+
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 pl-4 border-l border-white/10">
+      @for (line of evolutionLine(); track $index) {
+        <div class="flex flex-col items-center gap-1">
+          <img [src]="line[line.length - 1].sprite" [alt]="line[line.length - 1].name" class="w-14 h-14 object-contain image-rendering-pixelated" />
+          <span class="text-xs text-white/70 capitalize">{{ line[line.length - 1].name }}</span>
+          @if (line[line.length - 1].minLevel) {
+            <span class="text-[10px] text-white/30">Nv. {{ line[line.length - 1].minLevel }}</span>
+          }
+        </div>
+      }
+    </div>
+}
+
+</div>

@@ -1,6 +1,6 @@
-<div class="card card-side bg-base-100 shadow-sm rounded-none overflow-hidden">
-  
-  <figure class="flex items-center justify-center bg-white/5 px-4 w-full">
+<div class="card bg-base-100 shadow-sm rounded-none overflow-hidden flex flex-col sm:flex-row">
+
+  <figure class="flex items-center justify-center bg-white/5 px-4 py-4 lg:w-58 shrink-0">
     <img
       [src]="pokemon()?.details?.sprites?.other?.['official-artwork']?.front_default"
       [alt]="pokemon()?.details?.name"
@@ -42,7 +42,6 @@
         <span class="text-xs text-white/40 tracking-wider">Color</span>
         <span class="text-sm font-semibold text-white/80">{{ pokemon()?.species?.color?.name | titlecase }}</span>
       </div>
-      
     </div>
 
   </div>

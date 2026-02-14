@@ -7,6 +7,7 @@ import {
   PokemonResponseDetails,
 } from '../interfaces/pokemon-response.interface';
 import { PokemonSpeciesResponse } from '../interfaces/pokemon-species-response.interface';
+import { EvolutionChainResponse } from '../interfaces/pokemon-evolution-chain-response.interface';
 
 interface Options {
   limit?: number;
@@ -46,16 +47,23 @@ export class PokemonService {
       tap(data => console.log('Detalles completos:', data))
     );
   }
-  getPokemonDetailsById(id: number){
-    return this.http.get<PokemonResponseDetails>(`${this.baseUrl}/pokemon/${id}`)
+  getPokemonDetailsById(id: number): Observable<{details: PokemonResponseDetails, species: PokemonSpeciesResponse, evolutionChain: EvolutionChainResponse}> {
+  return this.http.get<PokemonResponseDetails>(`${this.baseUrl}/pokemon/${id}`)
     .pipe(
-      switchMap((response) => 
+      switchMap((response) =>
         forkJoin({
-            details: of(response),
-            species: this.http.get<PokemonSpeciesResponse>(`${response.species.url}`)
-          })
+          details: of(response),
+          species: this.http.get<PokemonSpeciesResponse>(response.species.url)
+        })
+      ),
+      switchMap(({ details, species }) =>
+        forkJoin({
+          details: of(details),
+          species: of(species),
+          evolutionChain: this.http.get<EvolutionChainResponse>(species.evolution_chain.url)
+        })
       ),
       tap(data => console.log(data))
-    )
-  }
+    );
+}
 }

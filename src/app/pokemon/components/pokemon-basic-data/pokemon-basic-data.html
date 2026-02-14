@@ -1,5 +1,6 @@
-
-<section class="mt-5 flex">
-    <app-pokemon-details-card [pokemon]="pokemon()"/>
-    <app-pokemon-egggroup-details />
+<section class="flex flex-col sm:flex-row gap-4 p-5">
+  @if (pokemon()) {
+      <app-pokemon-details-card [pokemon]="pokemon()" class="w-full sm:w-1/2" />
+      <app-pokemon-egggroup-details [pokemon]="pokemon()" class="w-full sm:w-1/2" />
+  }
 </section>
