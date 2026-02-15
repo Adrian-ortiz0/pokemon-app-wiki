@@ -5,6 +5,7 @@ import { PokemonAdvancedData } from '../../components/pokemon-advanced-data/poke
 import { PokemonService } from '../../services/pokemon.service';
 import { ActivatedRoute } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-pokemon-details-page',
@@ -16,9 +17,11 @@ export class PokemonDetailsPage {
   pokemonService = inject(PokemonService);
   activatedRoute = inject(ActivatedRoute);
 
-  pokemonId = this.activatedRoute.snapshot.params['id'];
-
   pokemonDetailsData = toSignal(
-    this.pokemonService.getPokemonDetailsById(this.pokemonId)
-  )
+    this.activatedRoute.paramMap.pipe(
+      switchMap(params => 
+        this.pokemonService.getPokemonDetailsById(Number(params.get('id')))
+      )
+    )
+  );
 }

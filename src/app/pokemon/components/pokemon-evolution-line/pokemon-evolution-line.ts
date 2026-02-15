@@ -2,6 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { PokemonResponseDetails } from '../../interfaces/pokemon-response.interface';
 import { PokemonSpeciesResponse } from '../../interfaces/pokemon-species-response.interface';
 import { Chain, EvolutionChainResponse } from '../../interfaces/pokemon-evolution-chain-response.interface';
+import { RouterLink } from "@angular/router";
 
 interface EvolutionNode {
   name: string;
@@ -13,7 +14,7 @@ interface EvolutionNode {
 
 @Component({
   selector: 'app-pokemon-evolution-line',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './pokemon-evolution-line.html',
 })
 export class PokemonEvolutionLine {
